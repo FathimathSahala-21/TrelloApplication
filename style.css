@@ -1,0 +1,295 @@
+/* GLOBAL */
+body {
+  font-family: "Inter", "Segoe UI", sans-serif;
+  background-color: #f0f2f5;
+  margin: 0;
+  padding: 0;
+}
+
+/* HEADER */
+header {
+  background: linear-gradient(135deg, #0a497b, #026aa7);
+  color: white;
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+}
+
+#boardTitle {
+  color: white;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+/* BOARDS */
+#boardContainer {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+  overflow-x: auto;
+}
+
+.board {
+  background: #f7f8fa;
+  border-radius: 10px;
+  padding: 12px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* LISTS */
+.lists {
+  display: flex;
+  flex-wrap: nowrap;
+  /* all lists stay in one row */
+  overflow-x: auto;
+  /* horizontal scrolling */
+  gap: 16px;
+  /* space between lists */
+  padding: 10px;
+  align-items: flex-start;
+  scrollbar-width: thin;
+  /* nicer scrollbar */
+}
+/* Target only the horizontal scrollbar of the lists container */
+.lists::-webkit-scrollbar {
+  height: 10px;
+  /* scrollbar thickness */
+}
+
+.lists::-webkit-scrollbar-track {
+  background: #f0f0f5;
+  /* light classy background */
+  border-radius: 10px;
+}
+
+.lists::-webkit-scrollbar-thumb {
+  background: #b3b5c6;
+  /* soft grey-purple tone */
+  border-radius: 10px;
+}
+
+.lists::-webkit-scrollbar-thumb:hover {
+  background: #8f90a5;
+  /* darker on hover */
+}
+.list {
+  background: #ffffff;
+  width: 260px;
+  /* fixed width like Trello */
+  padding: 12px;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  flex-shrink: 0;
+  /* prevents list from reducing width */
+  display: flex;
+  flex-direction: column;
+  /* title -> controls -> cards */
+}
+/* The container that holds all lists */
+/* controls inside a list will be in a row */
+.list-controls {
+  display: flex;
+  justify-content: space-between;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+/* buttons shrink properly */
+.list-controls button {
+  flex: 1;
+  padding: 6px;
+  font-size: 12px;
+}
+.list-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+/* Make lists fixed-width so they don't stretch */
+
+/* Cards stay inside their own list */
+.cards-container {
+  min-height: 50px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.list:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.list-title {
+  font-size: 17px;
+  font-weight: 600;
+  color: #2f3b52;
+  margin-bottom: 10px;
+}
+
+/* BUTTONS */
+.list button,
+.add-list-btn,
+.add-board-btn,
+.back-home-btn {
+  background: #026aa7;
+  color: white;
+  padding: 10px 14px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.list button:hover,
+.add-list-btn:hover,
+.add-board-btn:hover,
+.back-home-btn:hover {
+  background: #014f7a;
+  transform: translateY(-1px);
+}
+
+/* CARDS */
+.card {
+  margin-bottom: 12px;
+  /* More breathing room between cards */
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #dfe3e8;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  transition: box-shadow 0.2s ease, transform 0.15s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.add-card-btn {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px;
+  background: #eef6ff;
+  color: #026aa7;
+  border: 1px dashed #b7d9f5;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.add-card-btn:hover {
+  background: #dceeff;
+  border-color: #89c3ef;
+}
+
+/* Card Action Buttons */
+.card-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.editCardBtn,
+.deleteCardBtn {
+  padding: 5px 8px;
+  font-size: 12px;
+  border-radius: 5px;
+  border: none;
+  font-weight: 500;
+}
+
+.editCardBtn {
+  background-color: #e8f3ff;
+  color: #026aa7;
+}
+
+.deleteCardBtn {
+  background-color: #ffeaea;
+  color: #c62828;
+}
+
+.editCardBtn:hover {
+  background-color: #d9eaff;
+}
+
+.deleteCardBtn:hover {
+  background-color: #ffd4d4;
+}
+
+/* MODAL */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-content {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 12px;
+  width: 320px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+.modal-content input {
+  width: 90%;
+  padding: 10px;
+  margin: 15px 0;
+  border-radius: 6px;
+  border: 1px solid #cfd6df;
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.modal-buttons button {
+  padding: 8px 15px;
+  border-radius: 6px;
+  border: none;
+}
+
+/* Fade-in animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card,
+.list {
+  animation: fadeIn 0.25s ease;
+}
+.card.dragging {
+  opacity: 0.6;
+  transform: scale(1.02);
+  border: 2px dashed #026aa7;
+}

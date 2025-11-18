@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1 id="boardHeaderTitle"></h1>
+      <button id="backHomeBtn" class="back-home-btn">Home</button>
+
+      <button id="addBoardBtn" class="add-list-btn">+ New Board</button>
+      <button id="addListBtn" class="add-list-btn">+ Add List</button>
+    </header>
+
+    <main id="boardContainer">
+      <!-- modal box for adding board -->
+      <div id="modal" class="modal hidden">
+        <div class="modal-content">
+          <h2 id="modalTitle">Enter Name</h2>
+          <input type="text" id="modalInput" placeholder="Type here..." />
+          <div class="modal-buttons">
+            <button id="cancelBtn">Cancel</button>
+            <button id="okBtn">OK</button>
+          </div>
+        </div>
+      </div>
+      <!--  adding board modal box ends-->
+    </main>
+    <script src="boardFunctions.js"></script>
+    <script src="board.js"></script>
+  </body>
+</html>
