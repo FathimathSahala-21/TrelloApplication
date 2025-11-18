@@ -1,13 +1,14 @@
 // LOCAL STORAGE KEY
 const STORAGE_KEY = "trelloCloneData";
 //modal for addBoard
-function openModal(title) {
+function openModal(title, defaultValue = "") {
   return new Promise((resolve) => {
     document.querySelector("#modalTitle").textContent = title;
     document.querySelector("#modal").classList.remove("hidden");
 
     const input = document.querySelector("#modalInput");
-    input.value = "";
+    // input.value = "";
+    input.value = defaultValue;
     input.focus();
 
     const okBtn = document.querySelector("#okBtn");
@@ -151,11 +152,21 @@ function attachListActions(listElement) {
 
   enableDragAndDropForContainer(cardsContainer);
 
+  // renameBtn.addEventListener("click", async () => {
+  //   const newName = await openModal("Enter new list name:");
+  //   if (newName) {
+  //     titleEl.textContent = newName;
+  //   }
+  //   saveBoardState();
+  // });
   renameBtn.addEventListener("click", async () => {
-    const newName = await openModal("Enter new list name:");
+    const oldName = titleEl.textContent; // ← get current list name
+    const newName = await openModal("Enter new list name:", oldName); // ← pass it here
+
     if (newName) {
       titleEl.textContent = newName;
     }
+
     saveBoardState();
   });
 
